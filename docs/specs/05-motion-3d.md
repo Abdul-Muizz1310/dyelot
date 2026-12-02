@@ -822,6 +822,18 @@ used), with `@react-three/fiber` 9.8.2 and `@react-three/drei` 10.7.9 unchanged.
 `mediabunny`'s pin equals the `mediabunny` dependency in the installed `node_modules/@remotion/web-renderer/package.json`,
 so a group bump that splits the pair fails with a message naming both versions. Section 12.1's README line and C-FEX-05 now read `remotion@4.0.543` and `@remotion/cli@4.0.543`.
 
+**R5-50 and R5-60 amendment (recorded 2026-12-02, the dependency pass).** The pins become `remotion`, `@remotion/player`
+and `@remotion/web-renderer` 4.0.545 and `mediabunny` 1.66.0, dependabot's remotion group (#19) as proposed: the renderer
+4.0.545 depends on `remotion` and `@remotion/licensing` at exactly 4.0.545 and on `mediabunny` at exactly 1.66.0, so one
+copy ships. 4.0.545 (2026-11-18) is the newest release at least two weeks old; 4.0.548 came out on 2026-11-30. The
+renderer now also depends on `@mediabunny/aac-encoder`, `@mediabunny/flac-encoder` and `@mediabunny/mp3-encoder` 1.66.0,
+which it loads through `import()` only to encode an audio track; every check and render here is `muted: true`, so none
+loads. Remotion's `LICENSE.md` is unchanged from 4.0.543, and `@remotion/licensing` 4.0.545 still sends its usage event to
+`https://www.remotion.pro` (only its error message changed), so the Free License terms and the content security policy
+are unchanged. three 0.187.0, `@types/three` 0.187.0, `@react-three/fiber` 9.8.2 and `@react-three/drei` 10.7.9 are still
+the newest releases and do not move; `motion` stays 14.3.0. Section 12.1's README line and C-FEX-05 now read
+`remotion@4.0.545` and `@remotion/cli@4.0.545`.
+
 **R5-61 · Laziness.** The first load of `/studio` fetches no chunk that holds three, R3F, Remotion or Mediabunny code;
 `/` fetches none of three, R3F, Remotion or the engine; `/explore` none of Remotion or Mediabunny; opening the Flavor
 dialog loads the Player but not the web renderer or Mediabunny. The render click loads the web renderer, which imports
@@ -1995,7 +2007,7 @@ Remotion at no cost. Companies of four or more people need a Remotion Company Li
 ## Render it
 
 ```sh
-npm install remotion@4.0.543 @remotion/cli@4.0.543 react react-dom
+npm install remotion@4.0.545 @remotion/cli@4.0.545 react react-dom
 npx remotion studio flavor/remotion/root.tsx
 npx remotion render flavor/remotion/root.tsx brand-intro-light out/brand-intro-light.mp4
 ```
@@ -2255,7 +2267,7 @@ Tests: `tests/unit/export/flavor.test.ts`, `tests/unit/export/brand.test.ts`, `t
 | C-FEX-02 | pass | `flavorFiles(SPEC, ORIGIN)` gives R5-24's nine paths in order; each text has no `\r`, no byte-order mark and no line ending in a space or a tab, and ends with one newline; the four raw files equal `FLAVOR_SOURCES` | ruling R5-24, R3-09 |
 | C-FEX-03 | pass | `flavor/flavor.css` is M3's three header comments for `SPEC`, the fourth comment of 12.1 and R5-20's rule with the five `var()` stops; `scanLine` finds nothing on any of its lines | ruling R5-20, R5-24 |
 | C-FEX-04 | pass | `flavor/palette.json` reads `{ name: "untitled", loopSeconds: 10, seed: flavorSeed(specId(SPEC)), fade: { durationMs: 200, easing: [0.2, 0, 0, 1] }, light: flavorStops(SPEC, "light"), dark: flavorStops(SPEC, "dark") }` with its keys in that order, written `JSON.stringify(value, null, 2)` plus a newline | ruling R5-24, R3-11 |
-| C-FEX-05 | pass | The two READMEs equal 12.1's texts with `SPEC`'s name, lot and link; `flavor/remotion/README.md` holds `https://remotion.pro/license`, "Companies of four or more people need a Remotion Company License." and `npm install remotion@4.0.543 @remotion/cli@4.0.543 react react-dom` | ruling R5-24, R5-55 |
+| C-FEX-05 | pass | The two READMEs equal 12.1's texts with `SPEC`'s name, lot and link; `flavor/remotion/README.md` holds `https://remotion.pro/license`, "Companies of four or more people need a Remotion Company License." and `npm install remotion@4.0.545 @remotion/cli@4.0.545 react react-dom` (amendment of 2026-12-02) | ruling R5-24, R5-55 |
 | C-FEX-06 | pass | `flavor/remotion/brand.json` is `{ light: brandProps(SPEC, "light"), dark: brandProps(SPEC, "dark") }` in R3-11's layout | ruling R5-24, R5-30 |
 | C-FEX-07 | pass | `brandProps(SPEC, "light")`: `name` `"untitled"`, `oneLiner` `""`, `lot` `lotTag(specId(SPEC))`, `checks` the `requiredPass` and `required` of `summarize(measureSpec(SPEC), lintSpec(SPEC), "srgb").contrast`, the palettes primary, secondary, accent, neutral and danger with their 11 light hexes, `colors` the eight light roles, `fonts` the light `--font-display` and `--font-body` of `themeVars`, and `motion` `{ baseMs: 200, standard: [0.2, 0, 0, 1], springs }` with `settleMs` 411, 706 and 1056; `JSON.parse(JSON.stringify(props))` deep-equals it | ruling R5-30 |
 | C-FEX-08 | failure | `brandProps(null, "light")` throws `TypeError` and `brandProps(SPEC, "dim")` `RangeError`, each naming `brandProps` | ruling R5-30, R-05 |

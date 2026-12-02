@@ -601,6 +601,17 @@ and `@tailwindcss/postcss` 4.3.3; dev `@google/design.md` 0.4.0, `ajv` 8.20.0 an
 No GSAP, shadcn CLI, Style Dictionary or Terrazzo enters the repo; the hand smoke of Task 3.17 runs the shadcn CLI outside it.
 **(plan)**
 
+**R3-37 amendment (recorded 2026-12-02, the dependency pass).** The pins become `@csstools/css-color-parser` 4.2.8 with
+`@csstools/css-tokenizer` and `@csstools/css-parser-algorithms` 4.0.3, and `tailwindcss` and `@tailwindcss/postcss`
+4.3.5 (dependabot #16 and #20, taken together); `fflate`, `@toon-format/toon`, `yaml`, `ajv` and `ajv-formats` are still
+the newest releases. Every golden, the 26 palettes of `theme.css` and C-CSS-11's `compile` are unchanged. Tailwind
+4.3.4's `@tailwindcss/node` moved to the ESM-only `magic-string` 1.x, which its CommonJS build `require()`s; that fails
+only on Node versions that cannot `require()` an ES module (before 20.19, and 22.0 to 22.11), and none is in this repo's
+engine range. `@google/design.md` stays 0.4.0, the newest release. It declares `zod ^3.24.0`, which GHSA-mrhx-c7xc-m3w5
+(high, fixed only in zod 4.6.6 and later) flags, but its build inlines its own zod 3.25.76 into `dist/` and never imports
+the installed copy, so `pnpm-workspace.yaml` overrides that copy to the app's zod 4: nothing the linter runs changes, and
+R3-21's test still lints every golden clean. `motion` stays 14.3.0.
+
 **R3-38 · The entry points.** The spec entry gains exactly `lotTag`, `isPlainText` and `toPlainText`. The engine entry gains
 exactly `freshParams`, `resolveParams`, `paramsOfSpec`, `typeWeights`, `presetOf`, `springCurve`, `CONTRAST_CHECKS`,
 `measureSpec`, `summarize`, `onFill`, `round6` and `roundHue`. The export entry (`src/export/index.ts`) is exactly

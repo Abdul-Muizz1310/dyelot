@@ -18,6 +18,9 @@ updates:
     # with the mediabunny version @remotion/web-renderer depends on, and three
     # with its types and the two @react-three packages
     # (docs/specs/05-motion-3d.md, R5-60 and section 12.3).
+    # These lockstep groups take majors too, on purpose: no toolchain test here
+    # would catch a family split across per-package major PRs, so a major
+    # arrives grouped and waits for a deliberate upgrade.
     groups:
       react:
         patterns:
@@ -48,3 +51,27 @@ updates:
       # 7 (checked 2026-11-01). Lift this ignore in a deliberate upgrade PR.
       - dependency-name: "typescript"
         versions: [">=7"]
+      # @types/node tracks the Node major ci.yml installs (24), not npm latest:
+      # types ahead of the runtime describe APIs that are not there, and
+      # nothing reports it (#17 proposed 26, closed 2026-12-02). Raise it by
+      # hand together with ci.yml's node-version.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # @langfuse/otel 6.x names @opentelemetry/core and sdk-trace-base ^2 and
+      # the two exporter packages >=0.202.0 <0.300.0 as peers, and the 2.x SDK
+      # asks for @opentelemetry/api <1.10.0 (docs/specs/04-ai.md, the R4-60
+      # amendment of 2026-12-02). Lift these when Langfuse widens its ranges.
+      - dependency-name: "@opentelemetry/core"
+        versions: [">=3"]
+      - dependency-name: "@opentelemetry/sdk-trace-base"
+        versions: [">=3"]
+      - dependency-name: "@opentelemetry/otlp-exporter-base"
+        versions: [">=0.300.0"]
+      - dependency-name: "@opentelemetry/exporter-trace-otlp-http"
+        versions: [">=0.300.0"]
+      - dependency-name: "@opentelemetry/api"
+        versions: [">=1.10.0"]
+      # motion stays 14.3.0 by ruling (R3-37, R5-60), and C-GUARD5-02 asserts
+      # it, so any motion PR fails that guard. 14.4 to 14.14 change spring and
+      # layout behavior. Lift this in a deliberate PR that amends R5-60.
+      - dependency-name: "motion"

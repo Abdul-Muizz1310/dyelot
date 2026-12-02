@@ -1,5 +1,5 @@
 // @ts-check
-// Runs Lighthouse 13.5.0 on one URL in Playwright's bundled Chromium (docs/specs/06-gallery.md,
+// Runs Lighthouse 13.6.0 on one URL in Playwright's bundled Chromium (docs/specs/06-gallery.md,
 // R6-44 and 12.1): a persistent context opens a debugging port, whose number Chromium writes to
 // <profile>/DevToolsActivePort, and Lighthouse's Node API drives the browser through it. Mobile is
 // Lighthouse's default configuration, desktop its `desktopConfig`. Probe 1 (R6-57) ran it as written.

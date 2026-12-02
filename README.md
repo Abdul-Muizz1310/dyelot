@@ -206,7 +206,7 @@ audits. The [gallery spec](docs/specs/06-gallery.md) has every ruling and case.
 - **About** — `/about` says how the color math works, what the receipt and checker are, what reaches OpenRouter and what is traced, what stays in the browser, and whose work dyelot builds on
 - **One template at a time** — the canvas loads five of its six templates in separate chunks after the first paint, when the browser is idle; the first load fetches none of them, and a template that fails to load says so and offers "Try again"
 - **Accessibility fixes** — the Player has a text alternative, the Flavor dialog's two "Pause" buttons have distinct names, the explorer's restart keeps focus, and FlatView's ids are unique
-- **Lighthouse in the test suite** — the end-to-end suite runs Lighthouse 13.5.0 on 8 routes at desktop and mobile, 16 runs, and fails the build when an accessibility score drops below 95. Performance is measured on the deployed site and never gates a build
+- **Lighthouse in the test suite** — the end-to-end suite runs Lighthouse 13.6.0 on 8 routes at desktop and mobile, 16 runs, and fails the build when an accessibility score drops below 95. Performance is measured on the deployed site and never gates a build
 - **The audit script** — `scripts/audit-site.mjs` audits the deployed site in three interleaved runs and reports medians, first-byte times and chunk sizes
 
 ### Not included: the Sanzo Wada sets
@@ -403,7 +403,7 @@ directory to the icon script to write the files there instead of in place.
 | Concern | Choice |
 |---|---|
 | App | Next.js 16.4 App Router, React 19.3, TypeScript strict |
-| Motion and 3D | three 0.187.0, `@react-three/fiber` 9.8.2 and `@react-three/drei` 10.7.9 (for `OrbitControls` only) in one lazy chunk; `motion` 14.3.0; `remotion`, `@remotion/player` and `@remotion/web-renderer` 4.0.543; `mediabunny` 1.64.0; no `postprocessing` and no GSAP |
+| Motion and 3D | three 0.187.0, `@react-three/fiber` 9.8.2 and `@react-three/drei` 10.7.9 (for `OrbitControls` only) in one lazy chunk; `motion` 14.3.0; `remotion`, `@remotion/player` and `@remotion/web-renderer` 4.0.545; `mediabunny` 1.66.0; no `postprocessing` and no GSAP |
 | Style | Tailwind 4.3, the portfolio's dark terminal tokens, Geist and Geist Mono, one madder accent |
 | Color | OKLCH and WCAG 2.2 contrast, in a pure TypeScript engine |
 | Spec | zod 4 in jitless mode (no `eval` under the CSP), fflate for the share link and the zip |
