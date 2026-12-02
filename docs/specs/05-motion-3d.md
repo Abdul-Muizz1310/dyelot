@@ -2040,6 +2040,9 @@ formatted (`src/**/*.{ts,tsx}` covers the other three sources; `brand.json` stay
 `.github/dependabot.yml`'s npm entry gains two groups beside `react` and `playwright`, by exact names: `remotion`
 (`remotion`, `@remotion/player`, `@remotion/web-renderer`, `mediabunny`) and `three` (`three`, `@types/three`,
 `@react-three/fiber`, `@react-three/drei`).
+Amended 2026-12-02 (owner ruling, alerts only): every entry in `.github/dependabot.yml` sets
+`open-pull-requests-limit: 0` and Dependabot security updates are off, so Dependabot raises alerts and opens no pull
+requests. The groups stay as documented constraints for hand-applied updates and in case PRs are turned back on.
 
 ## 13. The studio's new UI (Tasks 5.4 and 5.7 to 5.10)
 
