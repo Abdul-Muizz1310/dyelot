@@ -633,6 +633,13 @@ M6" at each row of section 1's first table. **(decision H3)**
 **R6-53 · Pins.** Exactly `lighthouse` 13.5.0 (dev). No other new package, runtime or dev. Every M5 pin holds.
 **(decision J2)**
 
+**R6-43 and R6-53 amendment (recorded 2026-12-02, the dependency pass).** The pin becomes `lighthouse` 13.6.0 (dev),
+published 2026-10-27 and now more than two weeks old, with the same `engines.node` `>=22.19` and an exact `axe-core`
+4.14.0. It drops 13.5.0's own `ws` 7 dependency; the `ws` 8 that `puppeteer-core` brings moves to 8.23.1 in the
+lockfile. Both of 13.5.0's copies (7.5.13 and 8.22.1) fell under GHSA-37g9-w4hg-h9qr (high, fixed in 7.5.14 and 8.23.0),
+reachable only from the Lighthouse runs of the tests and local scripts. The accessibility floor of R6-44 still holds on
+every route and form factor. No other new package enters; the M5 pins move only by their own amendment.
+
 **R6-54 · Tests.** Each case's test comes first, red, then green, titled with its id. C-GUARD6-01 checks that every case
 id of section 14 of this file has a test (C-GUARD5-01's method with this file's path). The folders
 `tests/unit/features/gallery/` and `tests/unit/features/about/` run in `web` (jsdom); `tests/unit/engine/repo-guards-m6.test.ts`
@@ -1902,7 +1909,7 @@ Tests: `tests/unit/engine/repo-guards-m6.test.ts`, `tests/unit/scripts/gate.test
 | Id | Kind | Case | Origin |
 |---|---|---|---|
 | C-GUARD6-01 | pass | The ids are read from the rows of `docs/specs/06-gallery.md` between `\n## 14. ` and `\n## 15. ` (`^\| [CF]-[A-Z0-9]+-[A-Z0-9]+ \|`, one per row, each once); every `C-` id appears whole in a `describe` or `it` title under `tests/unit` and every `F-` id in a `test` title under `tests/e2e`, read from each file's syntax tree; a probe id with no title is reported | ruling R6-54, R6-60 |
-| C-GUARD6-02 | pass | `package.json`'s `devDependencies` hold `lighthouse` exactly `13.5.0` and its `dependencies` do not; the `dependencies` key set is M5's; every pin of C-GUARD5-02 holds | ruling R6-43, R6-53 |
+| C-GUARD6-02 | pass | `package.json`'s `devDependencies` hold `lighthouse` exactly `13.6.0` (amendment of 2026-12-02) and its `dependencies` do not; the `dependencies` key set is M5's; every pin of C-GUARD5-02 holds | ruling R6-43, R6-53 |
 | C-GUARD6-03 | pass | `vitest.config.ts` holds section 15's lists and floors: `GALLERY_HELPERS`, `ABOUT_HELPERS`, `LANDING_HELPERS` with `receipt` and `start`, `PREVIEW_HELPERS` with `templates/load`; `tests/unit/features/{gallery,about}/**` run in `web`, `tests/unit/scripts/**` in `core`; each named file exists | ruling R6-54 |
 | C-GUARD6-04 | pass | `gallery.json` is imported only by `data.ts`; `data.ts` as a value only by `src/app/gallery/**`, `src/app/sitemap.ts`, `src/features/gallery/{GalleryCard,Specimen}.tsx` and tests; `build.ts` and `defs.ts` (as values) only by tests and `build.ts`; `cards.ts` only by the two image routes and tests; a probe import of `data.ts` from a `"use client"` file is reported | ruling R6-56 |
 | C-GUARD6-05 | pass | The static value-import graphs of `CopyLink.tsx`, `StartFrom.tsx` and `Hero.tsx` reach no file under `src/engine`, `src/spec` or `src/export`; `start.ts`, `receipt.ts`, `tags.ts`, `links.ts`, `cards.ts` and `data.ts` import nothing as a value but JSON and each other (`import type` exempt); a probe of each is reported | ruling R6-28, R6-56, I-M6-03 |
