@@ -1,3 +1,11 @@
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+
+overrides:
+  # GHSA-mrhx-c7xc-m3w5 (high; zod < 4.6.6, fixed only in 4.6.6 and later): the dev-only DESIGN.md
+  # linter @google/design.md 0.4.0, the newest release, declares zod ^3.24.0. Its dist inlines its
+  # own zod 3.25.76 at build time and never imports the installed package, so this copy is dead
+  # weight; pointing it at the app's zod 4 drops the vulnerable install, and the linter's tests in
+  # tests/unit/export/design-md-lint.test.ts still pass. Lift this once design.md moves to zod 4.
+  "@google/design.md>zod": "^4.6.7"

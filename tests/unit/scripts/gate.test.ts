@@ -171,23 +171,23 @@ const M5_PINS: Record<"dependencies" | "devDependencies", Record<string, string>
     three: "0.187.0",
     "@react-three/fiber": "9.8.2",
     "@react-three/drei": "10.7.9",
-    remotion: "4.0.543",
-    "@remotion/player": "4.0.543",
-    "@remotion/web-renderer": "4.0.543",
-    mediabunny: "1.64.0",
+    remotion: "4.0.545",
+    "@remotion/player": "4.0.545",
+    "@remotion/web-renderer": "4.0.545",
+    mediabunny: "1.66.0",
     motion: "14.3.0",
   },
   devDependencies: { "@types/three": "0.187.0" },
 };
 
-describe("C-GUARD6-02 package.json adds exactly lighthouse 13.5.0, as a dev dependency", () => {
+describe("C-GUARD6-02 package.json adds exactly lighthouse 13.6.0, as a dev dependency", () => {
   const manifest = JSON.parse(readFileSync(path.join(ROOT, "package.json"), "utf8")) as {
     dependencies: Record<string, string>;
     devDependencies: Record<string, string>;
   };
 
   it("C-GUARD6-02 pins lighthouse in devDependencies alone and keeps M5's dependencies", () => {
-    expect(manifest.devDependencies.lighthouse).toBe("13.5.0");
+    expect(manifest.devDependencies.lighthouse).toBe("13.6.0");
     expect(Object.hasOwn(manifest.dependencies, "lighthouse")).toBe(false);
     expect(Object.keys(manifest.dependencies).sort()).toEqual([...M5_DEPENDENCIES].sort());
   });

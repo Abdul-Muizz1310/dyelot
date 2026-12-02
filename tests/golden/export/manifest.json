@@ -1770,7 +1770,7 @@
       {
         "path": "flavor/remotion/README.md",
         "bytes": 8123,
-        "sha256": "84897b9305509f362d731383ca30b52c46034ceed2b23a6464a8e56769ebee41"
+        "sha256": "a87874cc7a9545ea0e1a8265adcee87162263b19a8ee82f20432e4a62b41203e"
       },
       {
         "path": "flavor/remotion/brand-intro.tsx",
@@ -1800,9 +1800,9 @@
       {
         "path": "receipt.json",
         "bytes": 46507,
-        "sha256": "f906e9ac068139f887d5818a5cc7f7228d16f7bf58627680e4b22d1cbf91252c"
+        "sha256": "baac8bbe749fad43a3ca164a0eac09b62fa7516036124468b47a795cd368eb19"
       }
     ],
-    "zipSha256": "bfe1e61f65af4e5b94ed5b7e104eb43361f81312b5d5dd1c7f32dd8238a8a8bd"
+    "zipSha256": "8183f08a9993d6c933bb80462b2d7276ec1dfafcccabc1183704e3c52d7f6f29"
   }
 }
